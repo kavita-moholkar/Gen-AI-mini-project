@@ -1,0 +1,12 @@
+Flask
+Flask-CORS
+Werkzeug
+torch
+torchvision
+ultralytics
+opencv-python
+Pillow
+numpy
+requests
+python-dotenv
+google-generativeai
