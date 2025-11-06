@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Dataset Annotation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎯 Automated Dataset Annotation Tool</h1>
+            <p>Real-time Object Detection | YOLO & COCO Export</p>
+        </header>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>📸 Upload Image</h3>
+                        <p>Drag & drop or click to select</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <div class="batch-upload">
+                    <button id="batchUploadBtn" class="btn btn-secondary">📁 Batch Upload</button>
+                    <input type="file" id="batchInput" multiple accept="image/*" hidden>
+                    <div id="loadingSpinner" class="loading-spinner" style="display:none;">
+                        <div class="spinner"></div>
+                        <p>Detecting objects...</p>
+                    </div>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="annotationCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel detections-panel">
+                    <h2>🔍 Detected Objects</h2>
+                    <div id="detectionsList" class="detections-list">
+                        <p class="empty-message">No detections yet. Upload an image to start.</p>
+                    </div>
+                    <div id="detectionStats" class="stats">
+                        <span>Objects: <strong id="objectCount">0</strong></span>
+                        <span>Image: <strong id="imageDims">N/A</strong></span>
+                    </div>
+                </div>
+
+                <div class="panel export-panel">
+                    <h2>📥 Export Annotations</h2>
+                    <div class="export-options">
+                        <button id="exportYoloBtn" class="btn btn-primary" disabled>✓ Export YOLO</button>
+                        <button id="exportCocoBtn" class="btn btn-primary" disabled>✓ Export COCO</button>
+                    </div>
+                    <div id="exportStatus" class="export-status"></div>
+                </div>
+
+                <div class="panel settings-panel">
+                    <h2>⚙️ Settings</h2>
+                    <div class="setting-item">
+                        <label for="confidenceSlider">Confidence: <span id="confidenceValue">0.5</span></label>
+                        <input type="range" id="confidenceSlider" min="0.1" max="1" step="0.1" value="0.5">
+                    </div>
+                    <div id="deviceStatus" class="device-status">Device: Checking...</div>
+                </div>
+                
+                <!-- GenAI Panel -->
+                <div class="panel genai-panel">
+                    <h2>🤖 AI Analysis</h2>
+                    <div class="genai-buttons">
+                        <button id="getDescriptionBtn" class="btn btn-primary" disabled title="Generate image description using AI">Generate Description</button>
+                        <button id="validateBtn" class="btn btn-primary" disabled title="Validate detections using AI">Validate Detections</button>
+                        <button id="suggestionsBtn" class="btn btn-primary" disabled title="Get annotation suggestions">Get Suggestions</button>
+                    </div>
+                    <div id="genaiStatus" class="genai-status" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="panel dataset-panel">
+                    <h2>📊 Dataset</h2>
+                    <input type="text" id="datasetName" placeholder="Enter dataset name" value="my_dataset">
+                    <button id="createDatasetBtn" class="btn btn-secondary" disabled>Create Dataset</button>
+                    <div id="datasetStatus" class="dataset-status"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Automated Dataset Annotation Tool v1.0 | YOLOv8 + COCO Format</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
