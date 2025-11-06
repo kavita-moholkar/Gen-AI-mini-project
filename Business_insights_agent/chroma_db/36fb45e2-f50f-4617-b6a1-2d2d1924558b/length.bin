@@ -1,0 +1,10 @@
+.
+
+        Args:
+            function_id: Built-in function identifier (e.g., "record_counter")
+            name: Unique name for this attached function
+            output_collection: Name of the collection where function output will be stored
+            params: Optional dictionary with function-specific parameters
+
+        Returns:
+            AttachedFunction: Object representing the attached f
